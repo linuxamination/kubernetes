@@ -1,4 +1,3 @@
-openshift/routes/reencrypt_route.yaml|Create An OpenShift Route with re-encrypt TLS to backend pods
 openshift/security/restricted_scc.yaml|Create A SecurityContextConstraints manifest restricting privileged containers
 openshift/builds/s2i_nodejs_buildconfig.yaml|Create A BuildConfig for source-to-image Node.js builds
 openshift/imagestreams/app_imagestream.yaml|Create An ImageStream tracking container image tags in OpenShift
@@ -90,3 +89,4 @@ observability/monitors/prometheus_service_monitor.yaml|Create A Prometheus Servi
 security/networkpolicies/allow_prometheus_scraping.yaml|Create a NetworkPolicy allowing Prometheus metrics scraping across namespaces
 storage/pv/local_nvme_pv.yaml|Create A PersistentVolume utilizing local NVMe storage with node affinity constraints
 observability/monitors/grafana_pod_monitor.yaml|Create A Prometheus PodMonitor for Grafana metrics scraping
+scripts/diagnostics/node_disk_pressure_check.py|Create A Diagnostic Script For Identifying Node Disk Pressure In Kubernetes Clusters

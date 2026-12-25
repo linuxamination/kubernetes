@@ -1,0 +1,30 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: secure-reencrypt-route
+  labels:
+    app.kubernetes.io/name: secure-app
+    app.kubernetes.io/part-of: production-services
+spec:
+  host: secure-app.apps.cluster.example.com
+  to:
+    kind: Service
+    name: backend-service
+    weight: 100
+  port:
+    targetPort: 8443
+  tls:
+    termination: reencrypt
+    certificate: |
+      -----BEGIN CERTIFICATE-----
+      MIIDXTCCAkWgAwIBAgIJAL...example-edge-cert...
+      -----END CERTIFICATE-----
+    key: |
+      -----BEGIN PRIVATE KEY-----
+      MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC...example-edge-key...
+      -----END PRIVATE KEY-----
+    destinationCACertificate: |
+      -----BEGIN CERTIFICATE-----
+      MIIDXTCCAkWgAwIBAgIJAL...example-backend-ca-cert...
+      -----END CERTIFICATE-----
+  wildcardPolicy: None
