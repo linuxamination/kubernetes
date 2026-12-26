@@ -1,4 +1,3 @@
-openshift/security/restricted_scc.yaml|Create A SecurityContextConstraints manifest restricting privileged containers
 openshift/builds/s2i_nodejs_buildconfig.yaml|Create A BuildConfig for source-to-image Node.js builds
 openshift/imagestreams/app_imagestream.yaml|Create An ImageStream tracking container image tags in OpenShift
 config/configmaps/app_configmap.yaml|Create A ConfigMap holding non-sensitive application configuration keys
@@ -90,3 +89,4 @@ security/networkpolicies/allow_prometheus_scraping.yaml|Create a NetworkPolicy a
 storage/pv/local_nvme_pv.yaml|Create A PersistentVolume utilizing local NVMe storage with node affinity constraints
 observability/monitors/grafana_pod_monitor.yaml|Create A Prometheus PodMonitor for Grafana metrics scraping
 scripts/diagnostics/node_disk_pressure_check.py|Create A Diagnostic Script For Identifying Node Disk Pressure In Kubernetes Clusters
+scripts/diagnostics/evicted_pods_cleanup.py|Create an automated script to detect and clean up evicted pods across cluster namespaces
