@@ -1,0 +1,46 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: nodejs-s2i-build
+  labels:
+    app.kubernetes.io/name: nodejs-s2i
+    app.kubernetes.io/part-of: nodejs-application
+spec:
+  failedBuildsHistoryLimit: 5
+  nodeSelector: null
+  output:
+    to:
+      kind: ImageStreamTag
+      name: nodejs-app:latest
+  postCommit: {}
+  resources:
+    limits:
+      cpu: "1"
+      memory: 1Gi
+    requests:
+      cpu: 500m
+      memory: 512Mi
+  runPolicy: Serial
+  source:
+    contextDir: ""
+    git:
+      uri: https://github.com/sclorg/nodejs-ex.git
+      ref: main
+    type: Git
+  strategy:
+    sourceStrategy:
+      env:
+        - name: BUILD_LATEST_VERSION
+          value: "true"
+      forcePull: false
+      from:
+        kind: ImageStreamTag
+        name: nodejs:20-ubi9
+        namespace: openshift
+    type: Source
+  successfulBuildsHistoryLimit: 5
+  triggers:
+    - type: ConfigChange
+    - github:
+        secret: webhook-secret-token
+      type: GitHub
