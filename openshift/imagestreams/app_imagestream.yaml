@@ -1,0 +1,28 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: nodejs-app
+  namespace: default
+  labels:
+    app.kubernetes.io/name: nodejs-app
+    app.kubernetes.io/part-of: backend
+spec:
+  lookupPolicy:
+    local: true
+  tags:
+    - name: latest
+      annotations:
+        description: Latest stable release of the Node.js application
+      from:
+        kind: DockerImage
+        name: registry.access.redhat.com/ubi8/nodejs-18:latest
+      importPolicy:
+        scheduled: true
+    - name: "18.0"
+      annotations:
+        description: Specific version 18.0 tag tracking
+      from:
+        kind: DockerImage
+        name: registry.access.redhat.com/ubi8/nodejs-18:18.0
+      importPolicy:
+        scheduled: false
