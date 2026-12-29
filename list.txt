@@ -1,4 +1,3 @@
-config/configmaps/app_configmap.yaml|Create A ConfigMap holding non-sensitive application configuration keys
 config/secrets/db_credentials_secret.yaml|Create An Opaque Secret storing database connection credentials
 storage/pvc/app_data_pvc.yaml|Create A PersistentVolumeClaim requesting ReadWriteOnce block storage
 storage/pvc/shared_logs_pvc.yaml|Create A PersistentVolumeClaim requesting ReadWriteMany shared storage
@@ -90,3 +89,4 @@ scripts/diagnostics/node_disk_pressure_check.py|Create A Diagnostic Script For I
 scripts/diagnostics/evicted_pods_cleanup.py|Create an automated script to detect and clean up evicted pods across cluster namespaces
 scripts/diagnostics/certificate_expiry_audit.py|Create An automated script to audit and report expiring TLS certificates across all cluster namespaces
 scripts/diagnostics/stuck_namespace_terminator.py|Create An automated remediation script to detect and force-terminate namespaces stuck in terminating state
+scripts/diagnostics/unhealthy_pod_inspector.py|Create an automated script to inspect and dump logs, events, and descriptions for all failing or crash-looping pods across cluster namespaces
