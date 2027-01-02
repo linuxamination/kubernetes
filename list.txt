@@ -1,4 +1,3 @@
-autoscaling/hpa/api_hpa.yaml|Create A HorizontalPodAutoscaler scaling API pods on CPU utilization
 resilience/pdb/api_pdb.yaml|Create A PodDisruptionBudget keeping at least two pods available
 security/serviceaccounts/pipeline_sa.yaml|Create A ServiceAccount for CI/CD deployment automation
 observability/probes/health_probe_deployment.yaml|Create A Deployment configured with liveness, readiness, and startup probes
@@ -90,3 +89,4 @@ scripts/diagnostics/unhealthy_pod_inspector.py|Create an automated script to ins
 scripts/diagnostics/dns_resolution_latency_checker.py|Create A diagnostic script to measure intra-cluster DNS resolution latency across namespaces
 scripts/diagnostics/etcd_quorum_health_checker.py|Create a diagnostic script to check etcd cluster health and quorum status across control plane nodes
 scripts/diagnostics/api_latency_percentile_analyzer.py|Create a diagnostic script to analyze API server request latency percentiles from cluster metrics
+scripts/diagnostics/orphaned_persistent_volume_auditor.py|Create an automated diagnostic script to identify and report orphaned persistent volumes not bound to any PVC
